@@ -2,7 +2,7 @@
 Plain HTML/CSS/JS. No dependencies, no build step, no manifest of packages needed.
 
 ## Run / develop
-`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v5` in sw.js after changes).
+`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v7` in sw.js after changes).
 
 ## Deploy free
 Upload this folder to GitHub Pages, Netlify or Cloudflare Pages (service limits apply). HTTPS enables install and offline use.
@@ -24,3 +24,9 @@ Thin page frame; three-column header; note line; rule between questions; س1/ wi
 
 ## Preview zoom
 Use − / + (the middle button fits the page), pinch, or double-tap; drag to move.
+
+## Auto save
+Changes are saved to this browser about half a second after you stop. The browser shows its own leave warning only while a save is pending; some mobile browsers skip it, and a force-closed browser can lose the last moment of typing. Older projects open without migration.
+
+## v4
+Layouts: phone (under 700px, paper above editor), tablet and desktop (side by side). Each question or branch can hold several images, each with its own size, position and opacity. Styled dropdowns and animated collapsing need a recent Chrome; older browsers show the standard ones.
