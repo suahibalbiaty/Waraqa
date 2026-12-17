@@ -2,7 +2,7 @@
 Plain HTML/CSS/JS. No dependencies, no build step, no manifest of packages needed.
 
 ## Run / develop
-`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v7` in sw.js after changes).
+`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v9` in sw.js after changes).
 
 ## Deploy free
 Upload this folder to GitHub Pages, Netlify or Cloudflare Pages (service limits apply). HTTPS enables install and offline use.
