@@ -2,7 +2,7 @@
 Plain HTML/CSS/JS. No dependencies, no build step, no manifest of packages needed.
 
 ## Run / develop
-`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v12` in sw.js after changes).
+`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v13` in sw.js after changes).
 
 ## Deploy free
 Upload this folder to GitHub Pages, Netlify or Cloudflare Pages (service limits apply). HTTPS enables install and offline use.
@@ -30,3 +30,6 @@ Changes are saved to this browser about half a second after you stop. The browse
 
 ## v4
 Layouts: phone (under 700px, paper above editor), tablet and desktop (side by side). Each question or branch can hold several images, each with its own size, position and opacity. Styled dropdowns and animated collapsing need a recent Chrome; older browsers show the standard ones.
+
+## v5 visual update
+Themes (settings ⚙ on the home screen, stored in this browser only), 11 page frames (saved per exam in `frame`), colour codes §0–§9 and ~ in question text, and a new-project guide (Help `?` in the editor). Interface themes never affect the paper.
