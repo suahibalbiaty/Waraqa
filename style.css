@@ -132,3 +132,12 @@ summary{display:flex;align-items:center;gap:8px;list-style:none;user-select:none
 .ov.out{animation:fout .16s ease-in both}.ov.out .dlg{animation:dout .16s ease-in both}@keyframes fout{to{opacity:0}}@keyframes dout{to{transform:translateY(8px) scale(.98)}}.dlg{animation:rise .22s ease-out both}
 #panel .card>summary,.card summary{padding:4px 0;font-weight:700}[data-a=up] svg,[data-a=down] svg{width:20px;height:20px}
 @media print{html,body,html[data-theme^=live],html[data-theme^=live] body{background:#fff!important}html{color-scheme:light!important}html::before,html::after,body::before,body::after{display:none!important}}
+
+/* Model Answers */
+.ans{border-color:#22c55e66!important;background:linear-gradient(165deg,#22c55e14,transparent 62%),var(--card)}.ans .ah{display:flex;flex-direction:column;gap:2px;margin-bottom:10px}.ans .ah b{display:flex;gap:6px;align-items:center;color:#86efac}.ans .ah small{color:var(--muted)}.ans button,.okb{background:#15803d;border-color:#22c55e;color:#fff}html[data-theme=light] .ans .ah b{color:#15803d}
+.dlg.hx{padding-top:56px}.dlg.hx h2{margin-top:0}.dlg p{line-height:1.7}
+.ov.load{background:#000b;z-index:40}.ld{display:grid;justify-items:center;gap:14px;color:#fff;text-align:center}.spin{width:34px;height:34px;border-radius:50%;border:3px solid #ffffff33;border-top-color:#22c55e;animation:sp .8s linear infinite!important}@keyframes sp{to{transform:rotate(360deg)}}
+.wlist{display:grid;gap:14px;margin-top:12px}.wcard{display:flex;flex-direction:column;align-items:center;gap:16px;padding:14px;border-radius:16px;border:1px solid var(--card-border);background:var(--card)}.wcard.exam{border-color:var(--accent)}.wcard.answer{border-color:#22c55e88}
+.ws .thumb{width:140px;height:198px;flex:none}.ws .thumb .page{transform:scale(.1763)}.wcard .info{flex:1;min-width:0;width:100%;gap:6px;display:flex;flex-direction:column}.wcard .info .row{margin-top:auto}
+.tag{align-self:flex-start;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:var(--accent-dim)}.wcard.answer .tag{background:#14532d;color:#bbf7d0}.wcard .open{flex:1}.back svg{width:18px}
+@media(min-width:700px){.wcard{flex-direction:row;align-items:stretch}}

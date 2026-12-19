@@ -36,3 +36,6 @@ Themes (settings ⚙ on the home screen, stored in this browser only), 11 page f
 
 ## v6
 Animated themes (Neural Flow, Aurora Silk, Deep Ocean) are CSS-only layers moved with transforms; they stop with 'reduce motion', with the Static background switch in Settings, and are off by default on devices reporting 2 GB RAM or less. Icons are an inline Lucide-style SVG set in `app.js`.
+
+## Model Answers
+Each exam can have one linked answer project (`kind:'answer'`, `parentId` / `answerProjectId`). It copies the structure and marks with text cleared, prints the heading MODEL ANSWERS / الأجوبة النموذجية instead of the exam header, and is hidden from the home list while its exam exists (open the exam to reach both).
