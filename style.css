@@ -131,4 +131,4 @@ button,.btn{transition:transform .15s,filter .15s,box-shadow .2s,background-colo
 summary{display:flex;align-items:center;gap:8px;list-style:none;user-select:none}summary::-webkit-details-marker{display:none}summary::after{content:'';margin-inline-start:auto;width:8px;height:8px;border-inline-end:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);transition:transform .25s}details[open]>summary::after{transform:rotate(225deg)}
 .ov.out{animation:fout .16s ease-in both}.ov.out .dlg{animation:dout .16s ease-in both}@keyframes fout{to{opacity:0}}@keyframes dout{to{transform:translateY(8px) scale(.98)}}.dlg{animation:rise .22s ease-out both}
 #panel .card>summary,.card summary{padding:4px 0;font-weight:700}[data-a=up] svg,[data-a=down] svg{width:20px;height:20px}
-@media print{html,html[data-theme^=live]{background:#fff!important}html::before,html::after,body::before,body::after{display:none!important}}
+@media print{html,body,html[data-theme^=live],html[data-theme^=live] body{background:#fff!important}html{color-scheme:light!important}html::before,html::after,body::before,body::after{display:none!important}}
