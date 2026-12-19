@@ -1,40 +1,35 @@
-# Waraqa (ورقة) — Offline-First Exam Paper Builder
+# Waraqa (ورقة): exam paper builder
+Plain HTML/CSS/JS. No dependencies, no build step, no manifest of packages needed.
 
-**Waraqa (ورقة)** is a lightweight, zero-dependency exam paper builder crafted with plain HTML, CSS, and JavaScript. Designed to save teachers significant preparation time on both mobile devices and desktops, it provides a live A4-ready preview, bilingual workflows (Arabic and English), math/formatting support, multi-image question attachments, local auto-save, and offline caching via a Service Worker.
+## Run / develop
+`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v13` in sw.js after changes).
 
-## Showcase & Screenshots
+## Deploy free
+Upload this folder to GitHub Pages, Netlify or Cloudflare Pages (service limits apply). HTTPS enables install and offline use.
 
-Place your 6 showcase images inside `docs/screenshots/` (or update the paths below to match your repository structure):
+## Android APK (later)
+`npm init -y; npm i @capacitor/core @capacitor/cli @capacitor/android`, copy the app files to `www/`, `npx cap init`, `npx cap add android`, `npx cap open android`. JPG/JSON downloads and printing will need Capacitor plugins.
 
-| Preview | Description |
-| --- | --- |
-| ![Create Exams. Beautifully.](docs/screenshots/01-create-exams.jpg) | **Create Exams. Beautifully.** — Responsive mobile editor paired with a clean exam paper preview. |
-| ![One Tool. Two Languages.](docs/screenshots/02-two-languages.jpg) | **One Tool. Two Languages.** — Seamless Arabic (RTL) and English (LTR) exam layout support. |
-| ![Every Detail. Your Control.](docs/screenshots/03-every-detail.jpg) | **Every Detail. Your Control.** — Question settings, score controls, layout options, and word boxes. |
-| ![Create. Customize. Export.](docs/screenshots/04-customize-export.jpg) | **Create. Customize. Export.** — Side-by-side editing and print-ready paper inspection. |
-| ![From Ideas to Exam Papers.](docs/screenshots/05-export-flow.jpg) | **From Ideas to Exam Papers.** — Streamlined export workflow for PDF, JPG, and printing. |
-| ![Designed for Better Exams.](docs/screenshots/06-better-exams.jpg) | **Designed for Better Exams.** — Question builders, custom frames, and bilingual controls. |
+## Use
+PDF: press "PDF", choose "Save as PDF", A4, no headers/footers. Math: `$\frac{a}{b} \sqrt{x} x^{2} H_{2}O \pi$`. Format: `**bold** *italic* __underline__`.
+Font: GNU FreeSerif subset (GPL with font exception) on the paper; see "Fonts" below. To use Noto Naskh Arabic, copy its Regular and Bold TTF files over `fonts/paper.ttf` and `paper-bold.ttf`, then bump the cache name in sw.js.
 
-## Why Waraqa? (Purpose & Value)
+## Design rules taken from the references
+Thin page frame; three-column header; note line; rule between questions; س1/ with أ ب branches; marks in parentheses at the far side; centred closing phrase; teacher name at the bottom.
 
-- **Faster Exam Creation:** Build headers, numbered questions, sub-branches, word boxes, and point allocations in one place with immediate visual feedback.
-- **Mobile & Desktop Friendly:** Works comfortably on smartphones as well as laptops without requiring heavy desktop word processors.
-- **Bilingual & Academic Formatting:** Supports Arabic and English exam conventions, inline text formatting (`**bold**`, `*italic*`, `__underline__`), and math expressions (`$\frac{a}{b} \sqrt{x} x^{2} H_{2}O \pi$`).
-- **Rich Media Inside Questions:** Attach multiple images per question or branch with independent sizing, positioning, and opacity controls.
-- **Privacy & Offline Reliability:** No backend server, no package manifest, and no build step required. Auto-save persists drafts locally in the browser.
+## Fonts
+- Paper: `fonts/paper*.ttf` (GNU FreeSerif subset, GPL with font exception).
+- Interface: `fonts/ui*.ttf` are IBM Plex Sans Arabic Regular and Bold, unmodified (SIL Open Font License, see `fonts/OFL-IBMPlexSansArabic.txt`). Symbols it lacks, or a failed load, fall back to the device `system-ui`, then `sans-serif`.
+- Equations use the browser’s math font, so they can differ slightly between devices.
 
-## Project Structure
+## Preview zoom
+Use − / + (the middle button fits the page), pinch, or double-tap; drag to move.
 
-- `index.html` — Application entry point.
-- `app.js` — Editor state, rendering logic, auto-save, and export helpers.
-- `style.css` — UI layout, responsive rules, and exam paper styling.
-- `sw.js` — Service Worker for offline caching (bump the cache version after updates).
-- `manifest.json` & `icon.svg` — PWA metadata and app icon.
-- `fonts/` — Bundled paper and UI font files (`paper*.ttf`, `ui*.ttf`, and license notes).
-- `README.md` — Project documentation.
+## Auto save
+Changes are saved to this browser about half a second after you stop. The browser shows its own leave warning only while a save is pending; some mobile browsers skip it, and a force-closed browser can lose the last moment of typing. Older projects open without migration.
 
-## Run, Develop & Deploy
+## v4
+Layouts: phone (under 700px, paper above editor), tablet and desktop (side by side). Each question or branch can hold several images, each with its own size, position and opacity. Styled dropdowns and animated collapsing need a recent Chrome; older browsers show the standard ones.
 
-### Local Development
-```bash
-python -m http.server 8000
+## v5 visual update
+Themes (settings ⚙ on the home screen, stored in this browser only), 11 page frames (saved per exam in `frame`), colour codes §0–§9 and ~ in question text, and a new-project guide (Help `?` in the editor). Interface themes never affect the paper.
