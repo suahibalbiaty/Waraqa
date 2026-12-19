@@ -2,7 +2,7 @@
 Plain HTML/CSS/JS. No dependencies, no build step, no manifest of packages needed.
 
 ## Run / develop
-`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v13` in sw.js after changes).
+`python -m http.server 8000`, open http://localhost:8000. Edit files and reload (bump `waraqa-v14` in sw.js after changes).
 
 ## Deploy free
 Upload this folder to GitHub Pages, Netlify or Cloudflare Pages (service limits apply). HTTPS enables install and offline use.
@@ -33,3 +33,6 @@ Layouts: phone (under 700px, paper above editor), tablet and desktop (side by si
 
 ## v5 visual update
 Themes (settings ⚙ on the home screen, stored in this browser only), 11 page frames (saved per exam in `frame`), colour codes §0–§9 and ~ in question text, and a new-project guide (Help `?` in the editor). Interface themes never affect the paper.
+
+## v6
+Animated themes (Neural Flow, Aurora Silk, Deep Ocean) are CSS-only layers moved with transforms; they stop with 'reduce motion', with the Static background switch in Settings, and are off by default on devices reporting 2 GB RAM or less. Icons are an inline Lucide-style SVG set in `app.js`.
