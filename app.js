@@ -86,7 +86,7 @@ o.push({brk:q.brk,flow:x1=='pass',whole:w(parts.join('')),parts:list})});
 if((P.h.closing||P.h.teacher)&&P.kind!='answer')o.push({parts:[],whole:`<div class="foot" dir="auto">${esc(P.h.closing)}</div><div style="text-align:end">${P.h.teacher?L('مدرس المادة: ','Teacher: ')+esc(P.h.teacher):''}</div>`});return o}
 function head(){if(P.kind=='answer')return'';const h=P.h,a=P.lang=='ar',f=(k)=>{const x=H.find(z=>z[0]==k);return h[k]||k=='cls'||k=='student'?`<div>${x[a?1:2]}: ${h[k]&&!/^[\s._·…-]+$/.test(h[k])?esc(h[k]):''}</div>`:''};
 return`<div class="head" dir="${a?'rtl':'ltr'}"><div>${f('school')}${f('time')}${f('date')}</div><div>${esc(h.exam)}<br>${esc(h.year)}</div><div>${f('subject')}${f('cls')}${f('student')}${f('sec')}</div></div>${h.note?`<div class="note" dir="${a?'rtl':'ltr'}">${a?'ملاحظة':'Note'}: ${esc(h.note)}</div>`:''}`}
-async function ready(p){await Promise.all([document.fonts.load('17px Paper','ا'),document.fonts.load('bold 17px Paper','ب'),...p.q.flatMap(q=>[q,...q.br]).flatMap(n=>[n,...n.more||[]]).filter(n=>n.img&&!dims.has(n.img)).map(n=>{const m=new Image;m.src=n.img;return m.decode().then(()=>dims.set(n.img,[m.naturalWidth,m.naturalHeight])).catch(()=>{})})])}
+async function ready(p){await Promise.all([document.fonts.load('17px Paper','ا'),document.fonts.load('bold 17px Paper','ب'),document.fonts.load('17px Paper','A'),document.fonts.load('bold 17px Paper','B'),...p.q.flatMap(q=>[q,...q.br]).flatMap(n=>[n,...n.more||[]]).filter(n=>n.img&&!dims.has(n.img)).map(n=>{const m=new Image;m.src=n.img;return m.decode().then(()=>dims.set(n.img,[m.naturalWidth,m.naturalHeight])).catch(()=>{})})])}
 function paginate(v){v.innerHTML='';let b,over=[];const add=()=>{const s=document.createElement('div');s.className='sheet';s.innerHTML=`<div class="page" data-f="${P.frame||'basic'}"><div class="frame"></div>${v.children.length?'':bx()}<div class="body"></div></div>`;v.append(s);b=s.querySelector('.body')};
 const put=x=>{const d=document.createElement('div');d.style.display='flow-root';d.innerHTML=x;b.append(d);if(b.scrollHeight>b.clientHeight+1){d.remove();return 0}return 1};
 add();b.innerHTML=head();const fresh=()=>b.childElementCount==0;
@@ -182,7 +182,7 @@ else{if(f=='type'&&!o.text)o.text=TYPES[v][path.split('.').length&&P.q[k[1]].lan
 const dl=(url,name)=>{const a=document.createElement('a');a.href=url;a.download=name;a.click()};
 const b64=async u=>{const b=await(await fetch(u)).blob();return new Promise(y=>{const r=new FileReader;r.onload=()=>y(r.result);r.readAsDataURL(b)})};
 async function jpg(){const k=+P.jq||2,name=P.name;let css=[...document.styleSheets[0].cssRules].map(r=>r.cssText).join('');
-for(const f of['paper','paper-bold'])css=css.replace(new RegExp(`url\\("?fonts/${f}\\.ttf"?\\)`),`url(${await b64('fonts/'+f+'.ttf')})`);
+for(const f of['paper','paper-bold','amiri','amiri-bold'])css=css.replace(new RegExp(`url\\("?fonts/${f}\\.ttf"?\\)`),`url(${await b64('fonts/'+f+'.ttf')})`);
 for(const[i,p]of[...document.querySelectorAll('#view .page')].entries()){const c=p.cloneNode(true);c.style.transform='none';
 const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${794*k}" height="${1123*k}" viewBox="0 0 794 1123"><foreignObject width="794" height="1123"><div xmlns="http://www.w3.org/1999/xhtml"><style>${esc(css).replace(/&quot;/g,'"')}</style>${new XMLSerializer().serializeToString(c)}</div></foreignObject></svg>`;
 const m=new Image;m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await m.decode();await new Promise(r=>setTimeout(r,200));

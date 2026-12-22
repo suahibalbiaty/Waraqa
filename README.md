@@ -39,3 +39,6 @@ Animated themes (Neural Flow, Aurora Silk, Deep Ocean) are CSS-only layers moved
 
 ## Model Answers
 Each exam can have one linked answer project (`kind:'answer'`, `parentId` / `answerProjectId`). It copies the structure and marks with text cleared, prints the heading MODEL ANSWERS / الأجوبة النموذجية instead of the exam header, and is hidden from the home list while its exam exists (open the exam to reach both).
+
+## Arabic paper font
+Arabic characters on the paper (exam and model answers) use Amiri (`fonts/amiri*.ttf`, subset of Amiri Regular/Bold, SIL OFL 1.1, see `fonts/OFL-Amiri.txt`). Latin letters, digits and ASCII punctuation still use the FreeSerif paper font. The JPG export embeds both fonts.
